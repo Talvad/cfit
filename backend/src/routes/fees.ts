@@ -108,6 +108,7 @@ export async function dashboard({ query }: Ctx) {
     }),
   ]);
 
+  console.log("DATA",members)
   const trendMonths = [5, 4, 3, 2, 1, 0].map((i) => u.addMonths(month, -i));
   const trend = await Promise.all(
     trendMonths.map(async (m) => {

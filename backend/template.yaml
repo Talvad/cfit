@@ -5,7 +5,7 @@ Description: CFitness gym backend - Cognito (admin only), single-table DynamoDB,
 Parameters:
   AllowedOrigins:
     Type: CommaDelimitedList
-    Default: "http://localhost:3000,https://cfitness.vercel.app"
+    Default: "http://localhost:3000"
     Description: Comma separated list of website origins allowed by CORS (e.g. https://cfitness.vercel.app,http://localhost:3000)
   GymUtcOffsetMinutes:
     Type: Number
@@ -168,7 +168,9 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       CorsConfiguration:
-        AllowOrigins: !Ref AllowedOrigins
+        AllowOrigins:
+          - "http://localhost:3000"
+          - "https://cfitness.vercel.app"
         AllowHeaders: [Authorization, Content-Type]
         AllowMethods: [GET, POST, PUT, DELETE, OPTIONS]
         MaxAge: 600
@@ -183,7 +185,7 @@ Resources:
               issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
               audience:
                 - !Ref UserPoolClient
-
+        DefaultAuthorizer: CognitoJwt
   PublicApiFunction:
     Type: AWS::Serverless::Function
     Metadata:
@@ -226,6 +228,8 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /public/{proxy+}
             Method: ANY
+            Auth:
+              Authorizer: NONE
 
   AdminApiFunction:
     Type: AWS::Serverless::Function
@@ -270,8 +274,6 @@ Resources:
             ApiId: !Ref HttpApi
             Path: /admin/{proxy+}
             Method: ANY
-            Auth:
-              Authorizer: CognitoJwt
 
 Outputs:
   ApiUrl:
