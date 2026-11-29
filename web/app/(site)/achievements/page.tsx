@@ -5,6 +5,7 @@ export const metadata: Metadata = { title: 'Achievements' };
 
 export default async function AchievementsPage() {
   const items = await getAchievements();
+  console.log("Achivements : ",items)
   return (
     <>
       <section className="border-b border-edge bg-glow pb-10 pt-20">

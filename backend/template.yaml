@@ -168,9 +168,7 @@ Resources:
     Type: AWS::Serverless::HttpApi
     Properties:
       CorsConfiguration:
-        AllowOrigins:
-          - "http://localhost:3000"
-          - "https://cfitness.vercel.app"
+        AllowOrigins: !Ref AllowedOrigins
         AllowHeaders: [Authorization, Content-Type]
         AllowMethods: [GET, POST, PUT, DELETE, OPTIONS]
         MaxAge: 600
@@ -186,6 +184,7 @@ Resources:
               audience:
                 - !Ref UserPoolClient
         DefaultAuthorizer: CognitoJwt
+
   PublicApiFunction:
     Type: AWS::Serverless::Function
     Metadata:
@@ -268,12 +267,30 @@ Resources:
                 - s3:DeleteObject
               Resource: !Sub "${MediaBucket.Arn}/*"
       Events:
-        AdminRoutes:
+        AdminGet:
           Type: HttpApi
           Properties:
             ApiId: !Ref HttpApi
             Path: /admin/{proxy+}
-            Method: ANY
+            Method: GET
+        AdminPost:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /admin/{proxy+}
+            Method: POST
+        AdminPut:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /admin/{proxy+}
+            Method: PUT
+        AdminDelete:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /admin/{proxy+}
+            Method: DELETE
 
 Outputs:
   ApiUrl:
