@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { fmtDate, getAchievements } from '@/lib/public-api';
 
 export const metadata: Metadata = { title: 'Achievements' };
 
 export default async function AchievementsPage() {
   const items = await getAchievements();
-  console.log("Achivements : ",items)
   return (
     <>
       <section className="border-b border-edge bg-glow pb-10 pt-20">
@@ -31,7 +31,13 @@ export default async function AchievementsPage() {
             <article key={a.id} className="grid border border-edge bg-panel sm:grid-cols-[200px_1fr]">
               <div className="relative grid min-h-37.5 place-items-center overflow-hidden bg-panel2 sm:min-h-42.5">
                 {a.imageUrl ? (
-                  <img src={a.imageUrl} alt={a.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <Image
+                    src={a.imageUrl}
+                    alt={a.title}
+                    fill
+                    sizes="(min-width: 640px) 200px, 100vw"
+                    className="object-cover"
+                  />
                 ) : (
                   <span className="text-outline font-display text-[5rem] font-extrabold">{String(i + 1).padStart(2, '0')}</span>
                 )}

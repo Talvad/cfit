@@ -1,41 +1,23 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import type { GalleryItem } from '@/lib/seed';
-
-const PLACEHOLDER_HEIGHTS = ['h-[300px]', 'h-[190px]', 'h-[220px]'];
 
 export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
   const [filter, setFilter] = useState('All');
   const [open, setOpen] = useState<GalleryItem | null>(null);
 
-  const categories = useMemo(() => ['All', ...Array.from(new Set(items.map((i) => i.category)))], [items]);
+  const categories = ['All', ...new Set(items.map((item) => item.category))];
   const shown = filter === 'All' ? items : items.filter((i) => i.category === filter);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
-  if (items.length === 0) {
-    return (
-      <>
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3" aria-hidden="true">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div
-              key={i}
-              className={`mb-4 grid break-inside-avoid place-items-center border border-edge bg-hatch ${PLACEHOLDER_HEIGHTS[i % 3]}`}
-            >
-              <span className="font-display text-2xl font-extrabold uppercase tracking-[0.2em] text-edge">C-FIT</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 border border-dashed border-edge p-12 text-center text-mute">
-          Photos from the floor are coming soon.
-        </p>
-      </>
-    );
-  }
+  }, [open]);
 
   return (
     <>
@@ -62,11 +44,13 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
             onClick={() => setOpen(item)}
             className="group relative mb-4 block w-full cursor-zoom-in break-inside-avoid overflow-hidden border border-edge bg-panel p-0 text-left"
           >
-            <img
+            <Image
               src={item.url}
               alt={item.caption || 'CFitness gym photo'}
-              loading="lazy"
-              className="w-full transition-transform duration-500 group-hover:scale-105"
+              width={1200}
+              height={900}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
             />
             {item.caption && (
               <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 to-transparent px-3.5 pb-3 pt-9 text-sm opacity-0 transition-opacity group-hover:opacity-100">
@@ -84,9 +68,22 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
           role="dialog"
           aria-modal="true"
         >
-          <button className="absolute right-5 top-4 text-4xl leading-none text-white" aria-label="Close">×</button>
+          <button
+            className="absolute right-5 top-4 text-4xl leading-none text-white"
+            aria-label="Close"
+            onClick={() => setOpen(null)}
+          >
+            ×
+          </button>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={open.url} alt={open.caption || ''} className="max-h-[82vh] max-w-[min(1100px,100%)] object-contain" />
+            <Image
+              src={open.url}
+              alt={open.caption || ''}
+              width={1600}
+              height={1200}
+              sizes="(max-width: 1100px) 100vw, 1100px"
+              className="max-h-[82vh] max-w-[min(1100px,100%)] object-contain"
+            />
             {open.caption && <figcaption className="mt-3.5 text-center text-mute">{open.caption}</figcaption>}
           </figure>
         </div>

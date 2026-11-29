@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
@@ -92,7 +93,7 @@ export default function AdminRoot({ children }: { children: React.ReactNode }) {
             }`}
           >
             <div className="mb-3.5 flex items-center gap-2.5 border-b border-edge px-2 pb-5 pt-1">
-              <img src="/logo.png" alt="" className="h-10 mix-blend-lighten" />
+              <Image src="/logo.png" alt="" width={248} height={203} className="h-10 w-auto mix-blend-lighten" />
               <div>
                 <b className="block font-display text-xl uppercase leading-none tracking-[0.1em]">CFitness</b>
                 <small className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Admin</small>

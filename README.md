@@ -31,6 +31,7 @@ Set these values in `web/.env.local`:
 | Variable                           | Value                                           |
 | ---------------------------------- | ----------------------------------------------- |
 | `NEXT_PUBLIC_API_URL`              | API Gateway URL from the SAM stack output       |
+| `NEXT_PUBLIC_CLOUD_FRONT`          | MediaBaseUrl (CloudFront) from the SAM stack output |
 | `NEXT_PUBLIC_COGNITO_USER_POOL_ID` | Cognito user-pool ID from the SAM stack output  |
 | `NEXT_PUBLIC_COGNITO_CLIENT_ID`    | Cognito app-client ID from the SAM stack output |
 

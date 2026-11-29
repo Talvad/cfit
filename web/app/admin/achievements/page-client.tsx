@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useState } from 'react';
 import { Badge, ErrorBox, Field, Loading, Modal, PageTitle, useToast } from '@/components/admin/ui';
 import { api, uploadImage } from '@/lib/admin-api';
@@ -85,7 +86,11 @@ export default function AchievementsAdminPage() {
               {(data?.items.length ?? 0) === 0 && <tr><td colSpan={5} className="a-empty">No achievements yet. The website is showing samples until you add one.</td></tr>}
               {data?.items.map((a) => (
                 <tr key={a.id}>
-                  <td style={{ width: 70 }}>{a.imageUrl ? <img src={a.imageUrl} alt="" style={{ width: 56, height: 56, objectFit: 'cover' }} /> : null}</td>
+                  <td style={{ width: 70 }}>
+                    {a.imageUrl ? (
+                      <Image src={a.imageUrl} alt="" width={56} height={56} sizes="56px" style={{ objectFit: 'cover' }} />
+                    ) : null}
+                  </td>
                   <td><b>{a.title}</b>{a.person && <span className="sub"> · {a.person}</span>}<div className="sub">{a.description}</div></td>
                   <td><Badge tone="red">{a.category}</Badge></td>
                   <td>{fmtDate(a.date)}</td>
@@ -115,7 +120,17 @@ export default function AchievementsAdminPage() {
             <Field label="Details" full><textarea rows={4} maxLength={800} value={form.description} onChange={(e) => set('description', e.target.value)} /></Field>
             <Field label="Photo (optional)" full>
               <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => onImage(e.target.files?.[0])} disabled={busy} />
-              {form.imageUrl && <img src={form.imageUrl} alt="" style={{ marginTop: 10, maxHeight: 140 }} />}
+              {form.imageUrl && (
+                <Image
+                  src={form.imageUrl}
+                  alt=""
+                  width={560}
+                  height={420}
+                  sizes="min(100vw, 560px)"
+                  unoptimized
+                  style={{ display: 'block', width: 'auto', maxHeight: 140, marginTop: 10 }}
+                />
+              )}
             </Field>
             <div className="col-span-full mt-5 flex justify-end gap-2.5">
               <button type="button" className="a-btn a-btn--ghost" onClick={() => setForm(null)}>Cancel</button>

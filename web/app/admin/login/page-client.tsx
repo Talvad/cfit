@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
@@ -47,7 +48,7 @@ export default function LoginPage() {
         className="grid w-[min(420px,100%)] gap-3.5 border border-t-4 border-edge border-t-brand bg-panel p-8"
         onSubmit={onSubmit}
       >
-        <img src="/logo.png" alt="CFitness" className="mx-auto mb-2 h-[90px] mix-blend-lighten" />
+        <Image src="/logo.png" alt="CFitness" width={248} height={203} className="mx-auto mb-2 h-[90px] w-auto mix-blend-lighten" />
         <h1 className="display text-center text-[1.8rem]">Admin sign in</h1>
 
         {!authConfigured && (

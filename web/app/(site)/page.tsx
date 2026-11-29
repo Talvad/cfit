@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import EnquiryForm from '@/components/EnquiryForm';
 import PlanCard from '@/components/PlanCard';
 import { fmtDate, getAchievements, getPlans } from '@/lib/public-api';
@@ -49,9 +50,11 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative order-first grid place-items-center md:order-none">
-            <img
+            <Image
               src="/logo.png"
               alt="C-FIT logo"
+              width={248}
+              height={203}
               className="w-60 mix-blend-lighten drop-shadow-[0_0_40px_rgba(229,32,47,0.35)] md:w-[min(440px,100%)]"
             />
             <span className="absolute bottom-[4%] right-[2%] -rotate-4 bg-snow px-3.5 py-1.5 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-black">

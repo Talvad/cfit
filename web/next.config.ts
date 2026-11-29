@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const cloudFrontOrigin = process.env.NEXT_PUBLIC_CLOUD_FRONT?.replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
@@ -13,11 +15,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    remotePatterns: [
-      ...(process.env.NEXT_PUBLIC_CLOUD_FRONT
-        ? [new URL(process.env.NEXT_PUBLIC_CLOUD_FRONT)]
-        : []),
-    ],
+    remotePatterns: cloudFrontOrigin ? [new URL(`${cloudFrontOrigin}/**`)] : [],
   },
 };
 

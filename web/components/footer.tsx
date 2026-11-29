@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { NAV, SITE } from '@/lib/site';
 import { Suspense } from 'react';
@@ -13,7 +14,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <div className="mb-3.5 flex items-center gap-3">
-              <img src="/logo.png" alt="" className="h-[52px] w-auto mix-blend-lighten" />
+              <Image src="/logo.png" alt="" width={248} height={203} className="h-[52px] w-auto mix-blend-lighten" />
               <span className="font-display text-2xl font-extrabold uppercase tracking-[0.08em]">{SITE.name}</span>
             </div>
             <p className="max-w-[34ch] text-mute">{SITE.description}</p>

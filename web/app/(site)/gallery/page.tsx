@@ -19,7 +19,27 @@ export default async function GalleryPage() {
       </section>
       <section className="py-24">
         <div className="wrap">
-          <GalleryGrid items={items} />
+          {items.length > 0 ? (
+            <GalleryGrid items={items} />
+          ) : (
+            <>
+              <div className="columns-1 gap-4 sm:columns-2 lg:columns-3" aria-hidden="true">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <div
+                    key={i}
+                    className={`mb-4 grid break-inside-avoid place-items-center border border-edge bg-hatch ${
+                      ['h-[300px]', 'h-[190px]', 'h-[220px]'][i % 3]
+                    }`}
+                  >
+                    <span className="font-display text-2xl font-extrabold uppercase tracking-[0.2em] text-edge">C-FIT</span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 border border-dashed border-edge p-12 text-center text-mute">
+                Photos from the floor are coming soon.
+              </p>
+            </>
+          )}
         </div>
       </section>
     </>

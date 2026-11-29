@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { ErrorBox, Field, Loading, Modal, PageTitle, useToast } from '@/components/admin/ui';
 import { api, uploadImage } from '@/lib/admin-api';
@@ -89,7 +90,13 @@ export default function GalleryAdminPage() {
         <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3.5">
           {data?.items.map((g) => (
             <div key={g.id} className="a-thumb">
-              <img src={g.url} alt={g.caption || ''} loading="lazy" />
+              <Image
+                src={g.url}
+                alt={g.caption || ''}
+                width={400}
+                height={300}
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 200px"
+              />
               <div className="a-thumb__body">
                 <div><b>{g.category}</b><div className="sub text-mute" style={{ fontSize: '0.82rem' }}>{g.caption || 'No caption'}</div></div>
                 <div style={{ display: 'flex', gap: 6 }}>
@@ -105,7 +112,14 @@ export default function GalleryAdminPage() {
       {editing && (
         <Modal title="Edit image" onClose={() => setEditing(null)}>
           <form className="grid gap-3.5" onSubmit={saveEdit}>
-            <img src={editing.url} alt="" style={{ maxHeight: 220, objectFit: 'contain', margin: '0 auto' }} />
+            <Image
+              src={editing.url}
+              alt=""
+              width={800}
+              height={600}
+              sizes="min(100vw, 640px)"
+              style={{ maxHeight: 220, width: 'auto', objectFit: 'contain', margin: '0 auto' }}
+            />
             <Field label="Category">
               <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })}>
                 {GALLERY_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
